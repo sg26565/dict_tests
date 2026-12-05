@@ -1,39 +1,38 @@
 from datetime import datetime
 from enum import StrEnum
-from types import SimpleNamespace
 from typing import NamedTuple
 
 
 class ExtractType(StrEnum):
-    FULL = 'full_directdata'
-    INCREMENTAL = 'increamental_directdata'
-    LOG = 'log_directdata'
+    FULL = "full_directdata"
+    INCREMENTAL = "increamental_directdata"
+    LOG = "log_directdata"
 
 
 class ComponentType(StrEnum):
-    DOCUMENT = 'document'
-    OBJECT = 'object'
-    PICKLIST = 'picklist'
-    WORKFLOW = 'workflow'
-    LOG = 'log'
+    DOCUMENT = "document"
+    OBJECT = "object"
+    PICKLIST = "picklist"
+    WORKFLOW = "workflow"
+    LOG = "log"
 
 
 class ManifestType(StrEnum):
-    UPDATES = 'updates'
-    DELETES = 'deletes'
+    UPDATES = "updates"
+    DELETES = "deletes"
 
 
 class ColumnType(StrEnum):
-    STRING = 'string'
-    LONGTEXT = 'longtext'
-    NUMBER = 'number'
-    DATE = 'date'
-    DATETIME = 'datetime'
-    RELATIONSHIP = 'relationship'
-    MULTIRELATIONSHIP = 'multirelationship'
-    PICKLIST = 'picklist'
-    MULTIPICKLIST = 'multipicklist'
-    BOOLEAN = 'boolean'
+    STRING = "string"
+    LONGTEXT = "longtext"
+    NUMBER = "number"
+    DATE = "date"
+    DATETIME = "datetime"
+    RELATIONSHIP = "relationship"
+    MULTIRELATIONSHIP = "multirelationship"
+    PICKLIST = "picklist"
+    MULTIPICKLIST = "multipicklist"
+    BOOLEAN = "boolean"
 
 
 class Manifest(NamedTuple):
@@ -45,11 +44,11 @@ class Manifest(NamedTuple):
 
     @property
     def extract_name(self):
-        return self.extract.split('.')[1]
+        return self.extract.split(".")[1]
 
     @property
     def extract_component(self):
-        return self.extract.split('.')[0]
+        return self.extract.split(".")[0]
 
 
 class Metadata(NamedTuple):
@@ -64,11 +63,11 @@ class Metadata(NamedTuple):
 
     @property
     def extract_name(self):
-        return self.extract.split('.')[1]
+        return self.extract.split(".")[1]
 
     @property
     def extract_component(self):
-        return self.extract.split('.')[0]
+        return self.extract.split(".")[0]
 
 
 class DocumentExtract(NamedTuple):
